@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* --- Gemini-Style Dark Theme --- */
+
+@theme {
+    --color-gemini-bg: #131314;
+    --color-gemini-sidebar: #1e1f20;
+    --color-gemini-input: #1e1f20;
+    --color-gemini-text: #e3e3e3;
+    --color-gemini-text-muted: #8e918f;
+    --color-gemini-border: #333537;
+    --color-gemini-accent: #1a73e8;
+    --color-gemini-hover: #2d2e30;
+}
+
+:root {
+    --gemini-bg: var(--color-gemini-bg);
+    --gemini-sidebar: var(--color-gemini-sidebar);
+    --gemini-input: var(--color-gemini-input);
+    --gemini-text: var(--color-gemini-text);
+    --gemini-text-muted: var(--color-gemini-text-muted);
+    --gemini-border: var(--color-gemini-border);
+    --gemini-accent: var(--color-gemini-accent);
+    --gemini-hover: var(--color-gemini-hover);
+}
+
+.dark-theme {
+    background-color: var(--gemini-bg);
+    color: var(--gemini-text);
+}
+
+.gemini-sidebar {
+    background-color: var(--gemini-sidebar);
+    border-right: 1px solid var(--gemini-border);
+}
+
+.gemini-pill {
+    background-color: var(--gemini-input);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.gemini-pill:focus-within {
+    background-color: #28292a;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+
+.gemini-icon-btn {
+    color: var(--gemini-text-muted);
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.gemini-icon-btn:hover {
+    background-color: var(--gemini-hover);
+    color: var(--gemini-text);
+}
+
+.gemini-button-primary {
+    background-color: var(--gemini-accent);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 500;
+    transition: filter 0.2s;
+}
+
+.gemini-button-primary:hover {
+    filter: brightness(1.1);
+}
+
+@keyframes gemini-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-gemini-entry {
+    animation: gemini-fade-in 0.4s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Markdown Content Styling */
+.prose :where(p):not(:where([class~='not-prose'] *)) {
+    color: var(--gemini-text);
+}
+
+.prose :where(h1, h2, h3, h4):not(:where([class~='not-prose'] *)) {
+    color: white;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+}
+
+.prose :where(code):not(:where([class~='not-prose'] *)) {
+    color: #e3e3e3;
+    font-weight: 400;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+}
+
+.prose :where(a):not(:where([class~='not-prose'] *)) {
+    color: var(--gemini-accent);
+    text-decoration: none;
+}
+
+.prose :where(a):hover:not(:where([class~='not-prose'] *)) {
+    text-decoration: underline;
+}
+
+.prose :where(strong):not(:where([class~='not-prose'] *)) {
+    color: white;
+    font-weight: 700;
+}
+
+/* Spin animation for loading */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
